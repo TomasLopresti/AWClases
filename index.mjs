@@ -1,40 +1,32 @@
-
 import http from 'node:http'
-import path from 'node:path'
-import fsp from 'node:fs/promises'
-
-const ruta = path.join('./usuarios.json')
+import { obtenerUsuarios } from './modulos/obtenerUsuario.mjs'
+import { escribirArchivo, leerArchivo } from './modulos/leerYEscribir.mjs'
 
 const app = http.createServer(async (peticion, respuesta) => {
 
   if (peticion.method === 'GET' && peticion.url === '/usuarios') {
     try {
-      const apiRespuesta = await fetch('https://api.escuelajs.co/api/v1/users')
-      const usuarios = await apiRespuesta.json()
-
-      await fsp.writeFile(ruta, JSON.stringify(usuarios, null, 2))
-
-      const contenido = await fsp.readFile(ruta, 'utf8')
+      const usuarios = await obtenerUsuarios()
+      await escribirArchivo(usuarios)
+      const contenido = await leerArchivo()
 
       respuesta.statusCode = 200
       respuesta.setHeader('Content-Type', 'application/json')
       return respuesta.end(contenido)
 
     } catch (e) {
-      console.log(e)
+      // El catch recibe cualquier error lanzado con throw new Error
+      console.log(e.message)
       respuesta.statusCode = 500
-      return respuesta.end('Error interno del servidor')
+      return respuesta.end(`Error: ${e.message}`)
     }
   }
 
   if (peticion.method === 'GET' && peticion.url === '/usuarios/filtrados') {
     try {
-      const apiRespuesta = await fetch('https://api.escuelajs.co/api/v1/users')
-      const usuarios = await apiRespuesta.json()
-
-      await fsp.writeFile(ruta, JSON.stringify(usuarios, null, 2))
-
-      const contenido = await fsp.readFile(ruta, 'utf8')
+      const usuarios = await obtenerUsuarios()
+      await escribirArchivo(usuarios)
+      const contenido = await leerArchivo()
       const filtrados = JSON.parse(contenido).filter(usuario => usuario.id < 10)
 
       respuesta.statusCode = 200
@@ -42,9 +34,10 @@ const app = http.createServer(async (peticion, respuesta) => {
       return respuesta.end(JSON.stringify(filtrados, null, 2))
 
     } catch (e) {
-      console.log(e)
+      // El catch recibe cualquier error lanzado con throw new Error
+      console.log(e.message)
       respuesta.statusCode = 500
-      return respuesta.end('Error interno del servidor')
+      return respuesta.end(`Error: ${e.message}`)
     }
   }
 
