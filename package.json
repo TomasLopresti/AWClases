@@ -1,16 +1,29 @@
 {
+<<<<<<< HEAD
   "name": "clase-07052026",
+=======
+  "name": "actividad3",
+>>>>>>> 4c76b4b7ea35b80117273ee5d7b5b5d52a471f67
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+<<<<<<< HEAD
     "dev": "node --watch index.mjs"
+=======
+    "dev": "node --watch index.mjs",
+    "start": "node index.mjs"
+>>>>>>> 4c76b4b7ea35b80117273ee5d7b5b5d52a471f67
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+<<<<<<< HEAD
   "type": "module",
   "dependencies": {
     "express": "5.2.1"
   }
+=======
+  "type": "module"
+>>>>>>> 4c76b4b7ea35b80117273ee5d7b5b5d52a471f67
 }
